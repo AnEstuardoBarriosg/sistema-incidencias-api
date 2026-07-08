@@ -1,0 +1,25 @@
+/* 
+¿Por qué lo hacemos así?
+
+Porque nuestro controlador no debería armar manualmente la respuesta cada vez.
+
+En vez de hacer esto muchas veces:
+
+new IncidenciaResponse(
+    incidencia.getId(),
+    incidencia.getTitulo(),
+    incidencia.getDescripcion(),
+    incidencia.getPrioridad(),
+    incidencia.getEstado(),
+    incidencia.getFechaCreacion(),
+    incidencia.getFechaActualizacion()
+);
+
+Solo usaremos:
+
+IncidenciaMapper.toResponse(incidencia);
+
+Y para listas:
+
+IncidenciaMapper.toResponseList(incidencias);
+*/
